@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b132b">
+  <meta name="description" content="Thẻ lên tàu bay Hạng Thương gia đặc biệt dành riêng cho hành khách ghế 01A.">
+  <title>Chuyến Bay Bí Mật Hạng Thương Gia • VN-2225</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b132b'/%3E%3Cpath d='M32 12l4.5 13.5L50 28l-13.5 4.5L32 46l-4.5-13.5L14 28l13.5-2.5L32 12z' fill='%23d4af37'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Ambient First-Class Cabin Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+  </div>
+
+  <!-- Nút bật/tắt nhạc nền nổi góc trên bên phải -->
+  <button
+    id="music-toggle-btn"
+    class="music-toggle-btn"
+    type="button"
+    hidden
+    aria-label="Bật hoặc tắt nhạc nền chuyến bay"
+    aria-pressed="false"
+  >
+    <span class="soundwave" aria-hidden="true">
+      <span class="soundwave-bar"></span>
+      <span class="soundwave-bar"></span>
+      <span class="soundwave-bar"></span>
+      <span class="soundwave-bar"></span>
+    </span>
+    <span class="music-toggle-label">Giai điệu</span>
+  </button>
+
+  <main id="main-content" class="app-shell">
+    <!-- CHẶNG 1: CỔNG AN NINH HẠNG THƯƠNG GIA -->
+    <section id="gate-screen" class="gate-screen" aria-labelledby="gate-title">
+      <div id="passcode-card" class="passcode-card">
+        <header class="gate-header">
+          <div class="gate-top-bar">
+            <div class="airline-lockup">
+              <svg class="crest-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.3 8.8L21 9.5L15.8 14L17.4 20.8L12 17.1L6.6 20.8L8.2 14L3 9.5L9.7 8.8L12 2Z" stroke="#d4af37" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="gate-airline-name" data-field="airlineName" translate="no">PRIVÉ AIRLINES</span>
+            </div>
+            <span class="gate-flight-pill" data-field="flightCode" translate="no">VN-2225</span>
+          </div>
+
+          <div class="gate-crest-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="#d4af37"/>
+            </svg>
+            <span class="divider-line"></span>
+          </div>
+
+          <h1 id="gate-title" class="gate-title">Cổng Khởi Hành Bí Mật</h1>
+          <p class="gate-subtitle">Khu vực kiểm soát riêng dành cho hành khách Hạng Thương gia</p>
+        </header>
+
+        <div class="passcode-section">
+          <label for="passcode-input" class="passcode-label">Nhập mật mã mở cổng (4 chữ số)</label>
+
+          <div class="passcode-field-wrap">
+            <div class="passcode-dots" aria-hidden="true">
+              <span class="passcode-dot" data-show-digit></span>
+              <span class="passcode-dot" data-show-digit></span>
+              <span class="passcode-dot" data-show-digit></span>
+              <span class="passcode-dot" data-show-digit></span>
+            </div>
+            <input
+              id="passcode-input"
+              name="flight-passcode"
+              class="passcode-input"
+              type="tel"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="••••…"
+              aria-describedby="hint-box"
+            >
+          </div>
+
+          <!-- Hộp gợi ý thông minh & Easter Egg -->
+          <div id="hint-box" class="hint-box" role="status" aria-live="polite">
+            <span id="attempt-badge" class="attempt-badge" hidden></span>
+            <p id="hint-text" class="hint-text">Bốn chữ số giữ chìa khóa mở ra điểm giao nhau của hai quỹ đạo.</p>
+          </div>
+
+          <!-- Bàn phím số cảm ứng Hạng Thương gia -->
+          <div class="keypad" role="group" aria-label="Bàn phím số nhập mật mã">
+            <button type="button" class="keypad-key" data-key="1">1</button>
+            <button type="button" class="keypad-key" data-key="2">2</button>
+            <button type="button" class="keypad-key" data-key="3">3</button>
+            <button type="button" class="keypad-key" data-key="4">4</button>
+            <button type="button" class="keypad-key" data-key="5">5</button>
+            <button type="button" class="keypad-key" data-key="6">6</button>
+            <button type="button" class="keypad-key" data-key="7">7</button>
+            <button type="button" class="keypad-key" data-key="8">8</button>
+            <button type="button" class="keypad-key" data-key="9">9</button>
+            <div class="keypad-emblem" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L13.9 8.9L20 10.8L13.9 12.7L12 18.6L10.1 12.7L4 10.8L10.1 8.9L12 3Z" stroke="#d4af37" stroke-width="1.4" stroke-opacity="0.7"/>
+              </svg>
+            </div>
+            <button type="button" class="keypad-key" data-key="0">0</button>
+            <button type="button" class="keypad-key keypad-key--delete" data-action="delete" aria-label="Xóa chữ số vừa nhập">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 5H9.4C8.8 5 8.2 5.3 7.8 5.7L3 12L7.8 18.3C8.2 18.7 8.8 19 9.4 19H21C21.6 19 22 18.6 22 18V6C22 5.4 21.6 5 21 5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M17 9.5L12 14.5M12 9.5L17 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <button id="unlock-btn" class="unlock-btn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 11V7C8 4.79 9.79 3 12 3C14.21 3 16 4.79 16 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Mở khóa chuyến bay</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHẶNG 2, 3, 4: THẺ LÊN TÀU BAY HẠNG THƯƠNG GIA -->
+    <section id="ticket-screen" class="ticket-screen" aria-labelledby="ticket-screen-heading" hidden>
+      <div class="ticket-screen-header">
+        <p class="ticket-screen-kicker">Chào mừng quý khách lên tàu bay</p>
+        <h2 id="ticket-screen-heading" class="ticket-screen-title">Chuyến Bay Bí Mật Hạng Thương Gia</h2>
+      </div>
+
+      <!-- THẺ VÉ XUẤT ẢNH PNG (html2canvas-safe) -->
+      <article id="boarding-pass-card" class="boarding-pass-card" aria-label="Thẻ lên tàu bay Hạng Thương gia">
+        <!-- Dải tiêu đề khoang Thương gia -->
+        <header class="bp-header">
+          <div class="bp-header-top">
+            <div class="bp-brand">
+              <div class="bp-brand-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L14.3 8.8L21 9.5L15.8 14L17.4 20.8L12 17.1L6.6 20.8L8.2 14L3 9.5L9.7 8.8L12 2Z" fill="#d4af37"/>
+                </svg>
+                <span class="bp-airline" data-field="airlineName" translate="no">PRIVÉ AIRLINES</span>
+              </div>
+              <p class="bp-cabin" data-field="cabinClass">FIRST CLASS • HẠNG THƯƠNG GIA</p>
+            </div>
+
+            <div class="bp-header-right">
+              <div id="photo-frame" class="photo-frame">
+                <img id="couple-photo" class="couple-photo" alt="Kỷ niệm" width="52" height="52">
+              </div>
+              <div class="bp-flight-badges">
+                <span class="bp-code-chip" data-field="flightCode" translate="no">VN-2225</span>
+                <span class="bp-gate-chip" data-field="gate" translate="no">GATE 01</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hành trình bay -->
+          <div class="bp-route" aria-label="Lộ trình chuyến bay">
+            <div class="bp-route-stop">
+              <span class="bp-route-code">ĐIỂM ĐÓN</span>
+              <span class="bp-route-label">Cạnh nhà em</span>
+            </div>
+
+            <div class="bp-route-plane" aria-hidden="true">
+              <span class="bp-route-dash"></span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="#f3df9e" transform="rotate(90 12 12)"/>
+              </svg>
+              <span class="bp-route-dash"></span>
+            </div>
+
+            <div class="bp-route-stop bp-route-stop--right">
+              <span class="bp-route-code">ĐIỂM ĐẾN</span>
+              <span class="bp-route-label">Tọa độ bí mật</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Thân vé giấy Ivory cao cấp -->
+        <div class="bp-body">
+          <!-- Nhân vật chính -->
+          <div class="bp-people-grid">
+            <div class="bp-person bp-person--primary">
+              <span class="bp-label">Hành khách danh dự</span>
+              <p class="bp-passenger-name" data-field="passenger">Thái Gia Kỳ</p>
+            </div>
+            <div class="bp-person">
+              <span class="bp-label">Cơ trưởng đồng hành</span>
+              <p class="bp-captain-name" data-field="captain">Phan Phúc Tiến</p>
+            </div>
+          </div>
+
+          <div class="bp-hairline" aria-hidden="true"></div>
+
+          <!-- Chi tiết chuyến bay -->
+          <div class="bp-details-grid">
+            <div class="bp-detail-cell">
+              <span class="bp-label">Ghế đặc quyền</span>
+              <p class="bp-value bp-value--mono" data-field="seat">01A (Bên cạnh cơ trưởng)</p>
+            </div>
+
+            <div class="bp-detail-cell">
+              <span class="bp-label">Giờ khởi hành</span>
+              <p class="bp-value bp-value--mono" data-field="boardingTime">07:00 Sáng</p>
+            </div>
+
+            <div class="bp-detail-cell bp-detail-cell--full">
+              <span class="bp-label">Ngày khởi hành</span>
+              <p class="bp-value" data-field="flightDate">Chuyến bay dành riêng cho em</p>
+            </div>
+
+            <div class="bp-detail-cell bp-detail-cell--full">
+              <span class="bp-label">Điểm đón hành khách</span>
+              <p class="bp-value" data-field="pickupPoint">Hẻm nhỏ cạnh nhà em</p>
+            </div>
+
+            <div class="bp-detail-cell bp-detail-cell--full">
+              <span class="bp-label">Trang phục gợi ý</span>
+              <p class="bp-value" data-field="dressCode">Thoải mái và thật xinh đẹp theo cách em thích</p>
+            </div>
+
+            <div class="bp-detail-cell bp-detail-cell--full">
+              <span class="bp-label">Hành lý mang theo</span>
+              <p class="bp-value" data-field="baggage">Chỉ cần mang theo nụ cười và một chiếc bụng đói</p>
+            </div>
+          </div>
+
+          <!-- Ô cào nhũ vàng mở điểm đến bí mật -->
+          <div class="bp-scratch-block">
+            <div class="bp-scratch-header">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" fill="#9a761d"/>
+              </svg>
+              <span class="bp-label bp-label--gold">Điểm đến bí mật</span>
+            </div>
+
+            <div class="bp-scratch-frame">
+              <div id="scratch-wrapper" class="scratch-wrapper">
+                <div class="scratch-reveal-panel">
+                  <p class="scratch-secret-title" data-field="destinationSecret">Bí mật tuyệt đối – Lên xe là biết!</p>
+                  <p class="scratch-secret-note" data-field="destinationSubnote">Cứ yên tâm thắt dây an toàn, mọi điều thú vị đã có cơ trưởng lo.</p>
+                </div>
+                <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Ô cào lớp nhũ vàng mở điểm đến"></canvas>
+              </div>
+            </div>
+
+            <p id="scratch-status" class="scratch-status" aria-live="polite">Chà nhẹ lớp nhũ vàng để mở khóa điểm đến</p>
+          </div>
+
+          <!-- Dấu mộc đỏ Burgundy đóng lên vé khi Check-in -->
+          <div id="confirmed-stamp" class="confirmed-stamp" hidden aria-hidden="true">
+            <div class="confirmed-stamp-ring">
+              <span class="stamp-title" data-field="stampTitle" translate="no">CONFIRMED</span>
+              <span class="stamp-subtitle" data-field="stampSubtitle">ĐÃ CHECK-IN • VIP 01A</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Đường răng cưa xé vé & 2 khấc bán nguyệt hai bên -->
+        <div class="bp-perforation" aria-hidden="true">
+          <span class="bp-notch bp-notch--left"></span>
+          <span class="bp-perf-line"></span>
+          <span class="bp-notch bp-notch--right"></span>
+        </div>
+
+        <!-- Cuống vé lưu niệm & Mã vạch SVG -->
+        <footer class="bp-stub">
+          <div class="bp-stub-meta">
+            <span>CUỐNG VÉ LƯU NIỆM</span>
+            <span>ƯU TIÊN GHẾ 01A</span>
+          </div>
+
+          <div class="bp-barcode-wrap" aria-hidden="true">
+            <svg class="bp-barcode-svg" width="284" height="40" viewBox="0 0 284 40" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="3" height="36" fill="#1a1f2c"/>
+              <rect x="8" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="13" y="2" width="4" height="36" fill="#1a1f2c"/>
+              <rect x="20" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="24" y="2" width="2.5" height="36" fill="#1a1f2c"/>
+              <rect x="30" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="35" y="2" width="4.5" height="36" fill="#1a1f2c"/>
+              <rect x="43" y="2" width="2" height="36" fill="#1a1f2c"/>
+              <rect x="48" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="53" y="2" width="3.5" height="36" fill="#1a1f2c"/>
+              <rect x="60" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="64" y="2" width="2.5" height="36" fill="#1a1f2c"/>
+              <rect x="70" y="2" width="4" height="36" fill="#1a1f2c"/>
+              <rect x="77" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="82" y="2" width="3" height="36" fill="#1a1f2c"/>
+              <rect x="88" y="2" width="2" height="36" fill="#1a1f2c"/>
+              <rect x="93" y="2" width="4.5" height="36" fill="#1a1f2c"/>
+              <rect x="101" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="106" y="2" width="2.5" height="36" fill="#1a1f2c"/>
+              <rect x="112" y="2" width="3.5" height="36" fill="#1a1f2c"/>
+              <rect x="119" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="123" y="2" width="4" height="36" fill="#1a1f2c"/>
+              <rect x="130" y="2" width="2" height="36" fill="#1a1f2c"/>
+              <rect x="135" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="140" y="2" width="4.5" height="36" fill="#1a1f2c"/>
+              <rect x="148" y="2" width="2" height="36" fill="#1a1f2c"/>
+              <rect x="153" y="2" width="3" height="36" fill="#1a1f2c"/>
+              <rect x="159" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="164" y="2" width="4" height="36" fill="#1a1f2c"/>
+              <rect x="171" y="2" width="2" height="36" fill="#1a1f2c"/>
+              <rect x="176" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="181" y="2" width="3.5" height="36" fill="#1a1f2c"/>
+              <rect x="188" y="2" width="2.5" height="36" fill="#1a1f2c"/>
+              <rect x="194" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="199" y="2" width="4.5" height="36" fill="#1a1f2c"/>
+              <rect x="207" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="212" y="2" width="3" height="36" fill="#1a1f2c"/>
+              <rect x="218" y="2" width="2" height="36" fill="#1a1f2c"/>
+              <rect x="223" y="2" width="4" height="36" fill="#1a1f2c"/>
+              <rect x="230" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="235" y="2" width="2.5" height="36" fill="#1a1f2c"/>
+              <rect x="241" y="2" width="4" height="36" fill="#1a1f2c"/>
+              <rect x="248" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="253" y="2" width="3.5" height="36" fill="#1a1f2c"/>
+              <rect x="260" y="2" width="2" height="36" fill="#1a1f2c"/>
+              <rect x="265" y="2" width="4.5" height="36" fill="#1a1f2c"/>
+              <rect x="273" y="2" width="1.5" height="36" fill="#1a1f2c"/>
+              <rect x="278" y="2" width="3.5" height="36" fill="#1a1f2c"/>
+            </svg>
+          </div>
+
+          <p class="bp-stub-serial">VN-2225 • GHẾ 01A • HẠNG THƯƠNG GIA ĐẶC BIỆT</p>
+        </footer>
+      </article>
+
+      <!-- Khu vực hành động Check-in & Lưu vé dưới thẻ vé -->
+      <div class="ticket-actions">
+        <button id="checkin-btn" class="checkin-btn" type="button" disabled>
+          Cào mở điểm đến để Check-in
+        </button>
+
+        <div id="checkin-result" class="checkin-result" hidden role="status" aria-live="polite">
+          <div class="checkin-result-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#d4af37" stroke-width="1.8"/>
+              <path d="M8.2 12.3L10.8 14.9L16 9.7" stroke="#f3df9e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Xác nhận giữ chỗ Hạng Thương gia</span>
+          </div>
+          <p id="checkin-message" class="checkin-message"></p>
+          <button id="save-ticket-btn" class="save-ticket-btn" type="button">
+            Lưu ảnh vé gửi cơ trưởng
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/scratch.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

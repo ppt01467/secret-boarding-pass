@@ -1,0 +1,1458 @@
+/* ==========================================================================
+   PRIVÉ AIRLINES • CHUYẾN BAY BÍ MẬT HẠNG THƯƠNG GIA (VN-2225)
+   Luxury First-Class Aviation Design System — Mobile-First & html2canvas-Safe
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --navy-950: #060b19;
+  --navy-900: #0b132b;
+  --navy-800: #16213e;
+  --navy-700: #1f2f57;
+
+  --gold-200: #f9ecc2;
+  --gold-300: #f3df9e;
+  --gold-400: #e3c163;
+  --gold-500: #d4af37;
+  --gold-700: #8a6817;
+
+  --ivory-100: #faf6ee;
+  --ivory-200: #f2eadb;
+  --ivory-300: #e5d8c0;
+
+  --ink-900: #1a1f2c;
+  --ink-700: #353d50;
+  --ink-500: #59637a;
+
+  --burgundy-700: #9e2a2b;
+  --burgundy-800: #7c1f20;
+
+  /* Semantic Dark Surface Tokens (Security Gate & Shell) */
+  --text-on-dark: #f7f4ec;
+  --text-muted-on-dark: #b9c2d6;
+  --border-gold-subtle: rgba(212, 175, 55, 0.26);
+  --border-gold-strong: rgba(243, 223, 158, 0.62);
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Motion & Elevation */
+  --ease-out-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-card: 0 24px 60px rgba(3, 7, 18, 0.62), 0 4px 16px rgba(3, 7, 18, 0.4);
+}
+
+/* --- Reset & Base Accessibility --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: dark;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  background-color: var(--navy-900);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-on-dark);
+  background-color: var(--navy-900);
+  overflow-x: clip;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: var(--gold-300);
+  color: var(--navy-900);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Interactive Base */
+button,
+input {
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+/* --- Ambient Cabin Backdrop --- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(28, 45, 84, 0.55) 0%, rgba(11, 19, 43, 0) 62%),
+    var(--navy-900);
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ambient-glow--top {
+  top: -120px;
+  right: -90px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 70%);
+}
+
+.ambient-glow--bottom {
+  bottom: -140px;
+  left: -100px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(30, 58, 95, 0.28) 0%, rgba(11, 19, 43, 0) 72%);
+}
+
+/* --- Floating Music Toggle (Top-Right) --- */
+.music-toggle-btn {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  right: max(14px, env(safe-area-inset-right, 14px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold-subtle);
+  background-color: rgba(16, 26, 53, 0.9);
+  color: var(--gold-300);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(4, 8, 20, 0.45);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.3s var(--ease-out-lux),
+    transform 0.3s var(--ease-out-lux),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.music-toggle-btn.is-available {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.music-toggle-btn:hover {
+  border-color: var(--border-gold-strong);
+  background-color: rgba(22, 33, 62, 0.96);
+}
+
+.music-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.music-toggle-btn.is-playing {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.22), 0 8px 24px rgba(4, 8, 20, 0.45);
+}
+
+.soundwave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.soundwave-bar {
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background-color: var(--gold-500);
+  transform-origin: bottom;
+  transition: height 0.2s ease, background-color 0.2s ease;
+}
+
+.soundwave-bar:nth-child(2) {
+  height: 9px;
+}
+
+.soundwave-bar:nth-child(3) {
+  height: 6px;
+}
+
+.soundwave-bar:nth-child(4) {
+  height: 8px;
+}
+
+.music-toggle-btn.is-playing .soundwave-bar {
+  background-color: var(--gold-300);
+  animation: soundPulse 0.95s ease-in-out infinite alternate;
+}
+
+.music-toggle-btn.is-playing .soundwave-bar:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.music-toggle-btn.is-playing .soundwave-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-toggle-btn.is-playing .soundwave-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.music-toggle-btn.is-playing .soundwave-bar:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes soundPulse {
+  0% {
+    transform: scaleY(0.45);
+  }
+  100% {
+    transform: scaleY(1.45);
+  }
+}
+
+/* --- Main App Shell --- */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 428px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    max(66px, calc(env(safe-area-inset-top, 12px) + 54px))
+    16px
+    max(28px, env(safe-area-inset-bottom, 28px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   SCREEN 1: SECURITY GATE (#gate-screen)
+   ========================================================================== */
+.gate-screen {
+  width: 100%;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.34s var(--ease-out-lux),
+    transform 0.34s var(--ease-out-lux);
+}
+
+.gate-screen.is-exiting {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+}
+
+.passcode-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #16213e 0%, #0f1833 100%);
+  border: 1px solid var(--border-gold-subtle);
+  border-radius: 24px;
+  padding: 24px 20px 22px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.passcode-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  opacity: 0.75;
+}
+
+.passcode-card.is-shaking {
+  animation: horizontalShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes horizontalShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  16% {
+    transform: translate3d(-8px, 0, 0);
+  }
+  34% {
+    transform: translate3d(7px, 0, 0);
+  }
+  52% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  70% {
+    transform: translate3d(4px, 0, 0);
+  }
+  86% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+/* Gate Header */
+.gate-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.gate-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.airline-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.crest-icon {
+  flex-shrink: 0;
+}
+
+.gate-airline-name {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-300);
+  white-space: nowrap;
+}
+
+.gate-flight-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--gold-300);
+  background-color: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.gate-crest-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.divider-line {
+  height: 1px;
+  width: 52px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+}
+
+.gate-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ivory-100);
+  text-wrap: balance;
+  margin-bottom: 6px;
+}
+
+.gate-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-muted-on-dark);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* Passcode Display & Input */
+.passcode-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.passcode-label {
+  display: block;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--gold-300);
+}
+
+.passcode-field-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.passcode-field-wrap:focus-within .passcode-dot {
+  border-color: rgba(243, 223, 158, 0.58);
+}
+
+.passcode-dots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.passcode-dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  border-radius: 13px;
+  background-color: rgba(8, 14, 32, 0.72);
+  border: 1.5px solid rgba(212, 175, 55, 0.28);
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-200);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.16s ease;
+}
+
+.passcode-dot:not(.is-filled)::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(212, 175, 55, 0.28);
+}
+
+.passcode-dot.is-filled {
+  background-color: rgba(212, 175, 55, 0.14);
+  border-color: var(--gold-500);
+  box-shadow:
+    0 0 14px rgba(212, 175, 55, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.passcode-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+}
+
+.passcode-input:focus-visible {
+  outline: none;
+}
+
+.passcode-field-wrap:has(.passcode-input:focus-visible) {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 4px;
+}
+
+/* Hint Box & 3 Visual States */
+.hint-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: rgba(9, 15, 34, 0.62);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  text-align: center;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.attempt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: rgba(212, 175, 55, 0.16);
+  color: var(--gold-300);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.hint-text {
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #dbe2f2;
+  overflow-wrap: break-word;
+}
+
+/* State 1: .is-error (Soft Muted Alert) */
+.hint-box.is-error {
+  background-color: rgba(136, 36, 42, 0.22);
+  border-color: rgba(235, 138, 140, 0.44);
+}
+
+.hint-box.is-error .attempt-badge {
+  background-color: rgba(158, 42, 43, 0.45);
+  border-color: rgba(245, 169, 171, 0.45);
+  color: #ffe0e0;
+}
+
+.hint-box.is-error .hint-text {
+  color: #fbe7e7;
+}
+
+/* State 2: .is-easter-egg (Warm Champagne-Gold Highlight for 2522) */
+.hint-box.is-easter-egg {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(166, 124, 36, 0.14) 100%);
+  border-color: rgba(243, 223, 158, 0.72);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.2);
+}
+
+.hint-box.is-easter-egg .hint-text {
+  color: var(--gold-200);
+  font-weight: 500;
+}
+
+/* State 3: .is-success (Emerald / Champagne Unlock Glow) */
+.hint-box.is-success {
+  background: linear-gradient(135deg, rgba(21, 101, 58, 0.36) 0%, rgba(212, 175, 55, 0.18) 100%);
+  border-color: rgba(110, 231, 183, 0.62);
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.22);
+}
+
+.hint-box.is-success .hint-text {
+  color: #ecfdf5;
+  font-weight: 600;
+}
+
+/* Tactile On-Screen Keypad */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.keypad-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 13px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  background-color: rgba(11, 19, 43, 0.72);
+  color: var(--ivory-100);
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.keypad-key:hover {
+  background-color: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.keypad-key:active {
+  background-color: rgba(212, 175, 55, 0.24);
+  border-color: var(--gold-300);
+  transform: scale(0.97);
+}
+
+.keypad-key--delete {
+  color: var(--gold-300);
+}
+
+.keypad-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  opacity: 0.75;
+}
+
+/* Primary Unlock CTA */
+.unlock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(243, 223, 158, 0.65);
+  background: linear-gradient(135deg, #c79d2c 0%, #ebd284 50%, #cea431 100%);
+  color: var(--navy-900);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.24);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.unlock-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.34);
+}
+
+.unlock-btn:active {
+  transform: scale(0.985);
+}
+
+/* ==========================================================================
+   SCREEN 2: FIRST-CLASS BOARDING PASS (#ticket-screen)
+   ========================================================================== */
+.ticket-screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.52s var(--ease-out-lux),
+    transform 0.52s var(--ease-out-lux);
+}
+
+.ticket-screen.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ticket-screen-header {
+  text-align: center;
+  padding: 0 6px;
+}
+
+.ticket-screen-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold-300);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.ticket-screen-title {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ivory-100);
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   EXPORTABLE BOARDING PASS CARD (#boarding-pass-card — html2canvas-safe)
+   ========================================================================== */
+.boarding-pass-card {
+  position: relative;
+  width: 100%;
+  background-color: var(--ivory-100);
+  color: var(--ink-900);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+/* 1. Ticket Navy Cabin Header */
+.bp-header {
+  background: linear-gradient(160deg, #16213e 0%, #0d1630 100%);
+  color: var(--ivory-100);
+  padding: 18px 18px 16px;
+  border-bottom: 2px solid var(--gold-500);
+}
+
+.bp-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bp-brand {
+  min-width: 0;
+  flex: 1;
+}
+
+.bp-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+
+.bp-airline {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--gold-300);
+}
+
+.bp-cabin {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #cbd5e8;
+}
+
+.bp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Optional Couple Photo Frame */
+.photo-frame {
+  display: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold-500);
+  overflow: hidden;
+  background-color: var(--navy-900);
+  flex-shrink: 0;
+}
+
+.photo-frame.is-loaded {
+  display: block;
+}
+
+.couple-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bp-flight-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.bp-code-chip {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: var(--navy-900);
+  background-color: var(--gold-300);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+.bp-gate-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--gold-300);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* Aviation Route Strip */
+.bp-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.bp-route-stop {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bp-route-stop--right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.bp-route-code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-300);
+}
+
+.bp-route-label {
+  font-size: 0.75rem;
+  color: #c6d0e4;
+}
+
+.bp-route-plane {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 60px;
+}
+
+.bp-route-dash {
+  flex: 1;
+  height: 1px;
+  border-top: 1px dashed rgba(243, 223, 158, 0.42);
+}
+
+/* 2. Ivory Cardstock Ticket Body */
+.bp-body {
+  position: relative;
+  padding: 18px 18px 16px;
+  background-color: var(--ivory-100);
+}
+
+.bp-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin-bottom: 3px;
+}
+
+.bp-label--gold {
+  color: var(--gold-700);
+  margin-bottom: 0;
+}
+
+/* Passenger & Captain Row */
+.bp-people-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.bp-person {
+  min-width: 0;
+}
+
+.bp-passenger-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-900);
+  overflow-wrap: break-word;
+}
+
+.bp-captain-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.26;
+  color: var(--ink-900);
+  overflow-wrap: break-word;
+}
+
+.bp-hairline {
+  height: 1px;
+  margin: 14px 0;
+  background-color: var(--ivory-300);
+}
+
+/* Flight Details Grid */
+.bp-details-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 12px 12px;
+  margin-bottom: 16px;
+}
+
+.bp-detail-cell {
+  min-width: 0;
+}
+
+.bp-detail-cell--full {
+  grid-column: 1 / -1;
+  padding-top: 10px;
+  border-top: 1px solid rgba(26, 31, 44, 0.08);
+}
+
+.bp-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink-900);
+  overflow-wrap: break-word;
+}
+
+.bp-value--mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy-800);
+}
+
+/* 3. Interactive Scratch-Off Secret Destination */
+.bp-scratch-block {
+  margin-top: 4px;
+}
+
+.bp-scratch-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.bp-scratch-frame {
+  padding: 2px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(184, 144, 59, 0.55);
+  background-color: #efe5cf;
+}
+
+.scratch-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 116px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f8f1e1;
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scratch-wrapper.is-revealed {
+  background: linear-gradient(135deg, #fbf6ea 0%, #f3e6c8 100%);
+}
+
+.scratch-reveal-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.scratch-secret-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--navy-800);
+  margin-bottom: 5px;
+}
+
+.scratch-secret-note {
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--ink-700);
+}
+
+.scratch-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: block;
+  border-radius: 10px;
+  cursor: grab;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-status {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold-700);
+}
+
+/* 4. Check-In Vintage Burgundy Rubber Stamp (#confirmed-stamp) */
+.confirmed-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 148px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(-22deg) scale(1.85);
+  transform-origin: center center;
+}
+
+.confirmed-stamp.is-stamped {
+  animation: stampSlam 0.48s var(--ease-spring) forwards;
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: rotate(-24deg) scale(1.9);
+  }
+  65% {
+    opacity: 0.96;
+    transform: rotate(-10.5deg) scale(0.95);
+  }
+  85% {
+    opacity: 0.95;
+    transform: rotate(-12.5deg) scale(1.02);
+  }
+  100% {
+    opacity: 0.94;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+.confirmed-stamp-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 2.5px solid var(--burgundy-700);
+  border-radius: 8px;
+  background-color: rgba(250, 246, 238, 0.86);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(158, 42, 43, 0.45),
+    0 3px 10px rgba(158, 42, 43, 0.14);
+  text-align: center;
+}
+
+.stamp-title {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  color: var(--burgundy-700);
+}
+
+.stamp-subtitle {
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--burgundy-800);
+}
+
+/* 5. Tear-Off Perforation Line & Twin Semicircular Notches */
+.bp-perforation {
+  position: relative;
+  height: 26px;
+  background-color: var(--ivory-200);
+  display: flex;
+  align-items: center;
+}
+
+.bp-perf-line {
+  width: 100%;
+  margin: 0 18px;
+  border-top: 1.5px dashed rgba(26, 31, 44, 0.28);
+}
+
+.bp-notch {
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background-color: var(--navy-900);
+}
+
+.bp-notch--left {
+  left: -12px;
+  box-shadow: inset -1px 0 0 rgba(212, 175, 55, 0.28);
+}
+
+.bp-notch--right {
+  right: -12px;
+  box-shadow: inset 1px 0 0 rgba(212, 175, 55, 0.28);
+}
+
+/* 6. Perforated Ticket Stub & SVG Barcode */
+.bp-stub {
+  background-color: var(--ivory-200);
+  padding: 6px 18px 16px;
+  text-align: center;
+}
+
+.bp-stub-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+
+.bp-barcode-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: #fcf9f2;
+  border: 1px solid rgba(26, 31, 44, 0.1);
+  border-radius: 8px;
+}
+
+.bp-barcode-svg {
+  display: block;
+  width: 100%;
+  max-width: 284px;
+  height: 38px;
+}
+
+.bp-stub-serial {
+  margin-top: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.055em;
+  color: var(--ink-700);
+}
+
+/* ==========================================================================
+   ACTION AREA BELOW BOARDING PASS (#checkin-btn & #checkin-result)
+   ========================================================================== */
+.ticket-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkin-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background-color: rgba(22, 33, 62, 0.72);
+  color: var(--text-muted-on-dark);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.14s ease;
+}
+
+/* Ready State: Luxury Champagne Gold Shimmer */
+.checkin-btn.is-ready {
+  border-color: rgba(249, 236, 194, 0.8);
+  background: linear-gradient(135deg, #c69b28 0%, #f3df9e 48%, #d4af37 100%);
+  color: var(--navy-900);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.3);
+}
+
+.checkin-btn.is-ready::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -65%;
+  width: 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  animation: goldShimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(0) skewX(-22deg);
+  }
+  55%,
+  100% {
+    transform: translateX(460%) skewX(-22deg);
+  }
+}
+
+.checkin-btn.is-ready:hover {
+  box-shadow: 0 14px 32px rgba(212, 175, 55, 0.4);
+}
+
+.checkin-btn.is-ready:active {
+  transform: scale(0.985);
+}
+
+/* Completed State */
+.checkin-btn.is-completed {
+  background-color: rgba(20, 46, 42, 0.78);
+  border-color: rgba(110, 231, 183, 0.45);
+  color: var(--gold-300);
+  cursor: default;
+}
+
+/* Confirmation Panel (#checkin-result) */
+.checkin-result {
+  padding: 18px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(22, 33, 62, 0.94) 0%, rgba(13, 21, 44, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 16px 36px rgba(3, 7, 18, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.42s var(--ease-out-lux),
+    transform 0.42s var(--ease-out-lux);
+}
+
+.checkin-result.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.checkin-result-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold-300);
+}
+
+.checkin-message {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--ivory-100);
+  overflow-wrap: break-word;
+}
+
+.save-ticket-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: 1.5px solid var(--gold-500);
+  background-color: rgba(212, 175, 55, 0.14);
+  color: var(--gold-200);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.14s ease;
+}
+
+.save-ticket-btn:hover:not(:disabled) {
+  background-color: rgba(212, 175, 55, 0.25);
+  border-color: var(--gold-300);
+  color: #ffffff;
+}
+
+.save-ticket-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.save-ticket-btn:disabled {
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS (Small Phones 360px & Desktop Framing)
+   ========================================================================== */
+@media (max-width: 380px) {
+  .passcode-card {
+    padding: 20px 16px 18px;
+  }
+
+  .gate-title {
+    font-size: 1.38rem;
+  }
+
+  .bp-header,
+  .bp-body {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .bp-people-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .bp-details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .passcode-card {
+    padding: 28px 26px 26px;
+  }
+
+  .bp-header {
+    padding: 20px 22px 18px;
+  }
+
+  .bp-body {
+    padding: 20px 22px 18px;
+  }
+
+  .bp-stub {
+    padding: 8px 22px 18px;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .music-toggle-btn.is-playing .soundwave-bar {
+    animation: none !important;
+    height: 11px;
+  }
+
+  .checkin-btn.is-ready::after {
+    display: none;
+  }
+
+  .confirmed-stamp.is-stamped {
+    animation: none !important;
+    opacity: 0.94;
+    transform: rotate(-12deg) scale(1);
+  }
+}
